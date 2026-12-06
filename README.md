@@ -23,4 +23,4 @@ Abre `http://localhost:3000`, registra un movimiento mientras estás en línea y
 - Usa HTTPS en producción; `localhost` es válido para pruebas locales de las APIs de PWA.
 - Instala la aplicación desde el navegador y concede permiso para las notificaciones.
 - Configura el límite semanal o mensual y registra gastos hasta alcanzar al menos el 80%.
-- Verifica que los avisos internos desaparezcan automáticamente y que la alerta nativa aparezca al superar el umbral.
+- Verifica que los avisos internos desaparezcan automáticamente y que el Service Worker envíe la alerta nativa al superar el umbral.

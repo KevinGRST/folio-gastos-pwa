@@ -19,6 +19,7 @@
 
 # PWA build output
 /public/sw.js
+/public/worker-*.js
 /public/workbox-*.js
 /public/swe-worker-*.js
 

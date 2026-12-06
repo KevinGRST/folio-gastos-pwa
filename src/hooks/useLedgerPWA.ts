@@ -216,8 +216,42 @@ export function useLedgerPWA() {
 
             try {
                 const registration = await navigator.serviceWorker.ready;
-                await registration.showNotification(title, options);
-                return true;
+                if (!registration.active) {
+                    throw new Error("No hay un Service Worker activo para enviar la alerta.");
+                }
+
+                const channel = new MessageChannel();
+                const notificationSent = await new Promise<boolean>((resolve) => {
+                    const timeout = window.setTimeout(() => {
+                        channel.port1.close();
+                        resolve(false);
+                    }, 5000);
+
+                    channel.port1.onmessage = (event: MessageEvent<{ ok: boolean }>) => {
+                        window.clearTimeout(timeout);
+                        channel.port1.close();
+                        resolve(event.data.ok);
+                    };
+                    channel.port1.onmessageerror = () => {
+                        window.clearTimeout(timeout);
+                        channel.port1.close();
+                        resolve(false);
+                    };
+
+                    registration.active?.postMessage(
+                        {
+                            type: "BUDGET_THRESHOLD_NOTIFICATION",
+                            title,
+                            options,
+                        },
+                        [channel.port2]
+                    );
+                });
+
+                if (!notificationSent) {
+                    throw new Error("El Service Worker no confirmó el envío de la notificación.");
+                }
+                return notificationSent;
             } catch (error) {
                 console.error("Error mostrando la alerta de presupuesto:", error);
                 pushToast("No se pudo enviar la alerta", "Verifica el Service Worker del dispositivo", "warning");
