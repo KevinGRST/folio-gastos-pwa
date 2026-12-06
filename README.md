@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FOLIO // 01 — Gestión de gastos PWA
 
-## Getting Started
+Aplicación personal para registrar ingresos y gastos, controlar un presupuesto semanal o mensual y recibir avisos cuando el gasto llega al 80% del límite. Los movimientos y la configuración se guardan en `localStorage`; no se sincronizan con un servidor.
 
-First, run the development server:
+## Desarrollo
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+El Service Worker se desactiva en desarrollo. Para probar la PWA offline, usa el build de producción:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Abre `http://localhost:3000`, registra un movimiento mientras estás en línea y confirma que el Service Worker esté activo. Después, desconecta la red y recarga para comprobar que la app sigue funcionando y conserva los datos.
 
-## Learn More
+## Pruebas de instalación y alertas
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Usa HTTPS en producción; `localhost` es válido para pruebas locales de las APIs de PWA.
+- Instala la aplicación desde el navegador y concede permiso para las notificaciones.
+- Configura el límite semanal o mensual y registra gastos hasta alcanzar al menos el 80%.
+- Verifica que los avisos internos desaparezcan automáticamente y que la alerta nativa aparezca al superar el umbral.
